@@ -3,26 +3,26 @@
 @theme {
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, sans-serif;
 
-  --color-canvas: #F6F7F6;
+  --color-canvas: #F5F7FA;
   --color-surface: #FFFFFF;
-  --color-surface-subtle: #EFF2F0;
-  --color-line: #DDE2DF;
-  --color-line-strong: #C5CEC9;
-  --color-ink: #111B18;
-  --color-ink-muted: #50605A;
-  --color-ink-subtle: #6E7E78;
+  --color-surface-subtle: #EEF2F6;
+  --color-line: #DCE3EC;
+  --color-line-strong: #C3CDDA;
+  --color-ink: #0F172A;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748B;
 
-  --color-accent: #0F6B4D;
-  --color-accent-hover: #0B523B;
-  --color-accent-soft: #E9F3EF;
+  --color-accent: #155EEF;
+  --color-accent-hover: #0E46B8;
+  --color-accent-soft: #EBF2FE;
 
-  --color-euro: #1D4E7A;
-  --color-euro-soft: #EDF3F8;
+  --color-euro: #1E3A8A;
+  --color-euro-soft: #EEF2FF;
 
-  --color-usdt: #9A5B13;
-  --color-usdt-soft: #FBF4E9;
+  --color-usdt: #B86500;
+  --color-usdt-soft: #FDF3E6;
 
   --color-danger: #B42318;
   --color-danger-soft: #FEF3F2;
@@ -57,8 +57,10 @@
   }
 }
 
+.font-mono,
 .tabular-nums {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1, "zero" 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

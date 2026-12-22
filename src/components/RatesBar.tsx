@@ -56,8 +56,8 @@ export function RatesBar({
       label: 'Dólar BCV',
       pair: 'Bs. / USD',
       symbol: '$',
-      accentText: 'text-[#0F6B4D]',
-      focusBorder: 'focus:border-[#0F6B4D]',
+      accentText: 'text-[#155EEF]',
+      focusBorder: 'focus:border-[#155EEF]',
       source: rates.usdSource,
     },
     {
@@ -65,8 +65,8 @@ export function RatesBar({
       label: 'Euro BCV',
       pair: 'Bs. / EUR',
       symbol: '€',
-      accentText: 'text-[#1D4E7A]',
-      focusBorder: 'focus:border-[#1D4E7A]',
+      accentText: 'text-[#1E3A8A]',
+      focusBorder: 'focus:border-[#1E3A8A]',
       source: rates.eurSource,
     },
     {
@@ -74,8 +74,8 @@ export function RatesBar({
       label: 'USDT / Par',
       pair: 'Bs. / USDT',
       symbol: '₮',
-      accentText: 'text-[#9A5B13]',
-      focusBorder: 'focus:border-[#9A5B13]',
+      accentText: 'text-[#B86500]',
+      focusBorder: 'focus:border-[#B86500]',
       source: rates.usdtSource,
     },
   ];
@@ -139,9 +139,9 @@ export function RatesBar({
   return (
     <section
       aria-label="Tasas de referencia activas"
-      className="bg-white border border-[#DDE2DF] rounded-xl overflow-hidden"
+      className="bg-white border border-[#DCE3EC] rounded-xl overflow-hidden"
     >
-      <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#DDE2DF]">
+      <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#DCE3EC]">
         {configs.map((cfg) => {
           const value = rates[cfg.key];
           const isEditing = editingKey === cfg.key;
@@ -175,7 +175,7 @@ export function RatesBar({
             <div key={cfg.key} className="px-5 py-4 flex flex-col justify-between gap-2.5">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs text-[#50605A] min-w-0">
+                  <div className="flex items-center gap-2 text-xs text-[#475569] min-w-0">
                     <span className={`font-semibold ${cfg.accentText}`}>{cfg.label}</span>
                     <span aria-hidden="true">·</span>
                     <span>{cfg.pair}</span>
@@ -185,7 +185,7 @@ export function RatesBar({
                       type="button"
                       onClick={() => startEdit(cfg.key)}
                       aria-label={`Editar tasa ${cfg.label}`}
-                      className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-[#50605A] hover:text-[#111B18] hover:bg-[#EFF2F0] rounded transition-colors duration-150 cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#EEF2F6] rounded transition-colors duration-150 cursor-pointer shrink-0"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                       <span>Editar</span>
@@ -196,7 +196,7 @@ export function RatesBar({
                 {isEditing ? (
                   <div className="flex items-center gap-2 pt-0.5">
                     <div className="relative flex-1">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-mono text-[#6E7E78]">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-mono text-[#64748B]">
                         Bs.
                       </span>
                       <input
@@ -210,14 +210,14 @@ export function RatesBar({
                         }}
                         autoFocus
                         aria-label={`Nuevo valor para ${cfg.label}`}
-                        className="w-full pl-10 pr-3 py-2 min-h-[40px] text-lg font-mono font-semibold tabular-nums bg-[#F6F7F6] border border-[#0F6B4D] rounded-lg text-[#111B18] focus:outline-none"
+                        className="w-full pl-10 pr-3 py-2 min-h-[40px] text-lg font-mono font-semibold tabular-nums bg-[#F5F7FA] border border-[#155EEF] rounded-lg text-[#0F172A] focus:outline-none"
                       />
                     </div>
                     <button
                       type="button"
                       onClick={() => commitEdit(cfg.key)}
                       aria-label="Guardar tasa"
-                      className="p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-[#0F6B4D] text-white hover:bg-[#0B523B] cursor-pointer"
+                      className="p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-[#155EEF] text-white hover:bg-[#0E46B8] cursor-pointer"
                     >
                       <Check className="w-4 h-4" />
                     </button>
@@ -225,7 +225,7 @@ export function RatesBar({
                       type="button"
                       onClick={cancelEdit}
                       aria-label="Cancelar edición"
-                      className="p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-[#EFF2F0] text-[#50605A] hover:text-[#111B18] cursor-pointer"
+                      className="p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-[#EEF2F6] text-[#475569] hover:text-[#0F172A] cursor-pointer"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -236,38 +236,38 @@ export function RatesBar({
                       type="button"
                       onClick={() => startEdit(cfg.key)}
                       title="Clic para ajustar esta tasa manualmente"
-                      className="text-2xl font-mono font-semibold tabular-nums text-[#111B18] hover:text-[#0F6B4D] transition-colors duration-150 text-left cursor-pointer"
+                      className="text-2xl font-mono font-semibold tabular-nums text-[#0F172A] hover:text-[#155EEF] transition-colors duration-150 text-left cursor-pointer"
                     >
                       {formatRate(value, formatMode)}
                     </button>
                     {spreadPct !== null ? (
-                      <span className="text-xs font-mono tabular-nums text-[#50605A] whitespace-nowrap">
+                      <span className="text-xs font-mono tabular-nums text-[#475569] whitespace-nowrap">
                         {formatPercent(spreadPct, formatMode)} vs BCV
                       </span>
                     ) : (
-                      <span className="text-xs text-[#6E7E78] whitespace-nowrap">
+                      <span className="text-xs text-[#64748B] whitespace-nowrap">
                         Referencia oficial
                       </span>
                     )}
                   </div>
                 )}
 
-                <div className="text-xs text-[#6E7E78] flex items-center gap-1.5 truncate">
+                <div className="text-xs text-[#64748B] flex items-center gap-1.5 truncate">
                   <span className="truncate">{cfg.source}</span>
                   {isOverride && (
                     <>
                       <span aria-hidden="true">·</span>
-                      <span className="text-[#9A5B13] font-medium shrink-0">Manual</span>
+                      <span className="text-[#B86500] font-medium shrink-0">Manual</span>
                     </>
                   )}
                 </div>
               </div>
 
               {/* Quick inline bidirectional converter */}
-              <div className="pt-2.5 border-t border-[#EFF2F0]">
+              <div className="pt-2.5 border-t border-[#EEF2F6]">
                 <div className="flex items-center gap-1.5">
                   <div className="relative flex-1 min-w-0">
-                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-mono font-medium text-[#6E7E78] pointer-events-none">
+                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-mono font-medium text-[#64748B] pointer-events-none">
                       {cfg.symbol}
                     </span>
                     <input
@@ -278,17 +278,17 @@ export function RatesBar({
                       onFocus={(e) => e.currentTarget.select()}
                       placeholder="10"
                       aria-label={`Monto rápido en ${cfg.label}`}
-                      className={`w-full pl-6 pr-2 py-1.5 min-h-[38px] text-sm font-mono font-medium tabular-nums bg-[#F6F7F6] border border-[#DDE2DF] rounded-md text-[#111B18] placeholder:text-[#9BA6A1] focus:bg-white focus:outline-none transition-colors ${cfg.focusBorder}`}
+                      className={`w-full pl-6 pr-2 py-1.5 min-h-[38px] text-sm font-mono font-medium tabular-nums bg-[#F5F7FA] border border-[#DCE3EC] rounded-md text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none transition-colors ${cfg.focusBorder}`}
                     />
                   </div>
 
                   <ArrowLeftRight
                     aria-hidden="true"
-                    className="w-3.5 h-3.5 text-[#9BA6A1] shrink-0"
+                    className="w-3.5 h-3.5 text-[#94A3B8] shrink-0"
                   />
 
                   <div className="relative flex-[1.4] min-w-0">
-                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-mono font-medium text-[#6E7E78] pointer-events-none">
+                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-mono font-medium text-[#64748B] pointer-events-none">
                       Bs.
                     </span>
                     <input
@@ -299,7 +299,7 @@ export function RatesBar({
                       onFocus={(e) => e.currentTarget.select()}
                       placeholder={placeholderVes}
                       aria-label={`Equivalente en bolívares a ${cfg.label}`}
-                      className={`w-full pl-8 pr-2 py-1.5 min-h-[38px] text-sm font-mono font-medium tabular-nums bg-[#F6F7F6] border border-[#DDE2DF] rounded-md text-[#111B18] placeholder:text-[#9BA6A1] focus:bg-white focus:outline-none transition-colors ${cfg.focusBorder}`}
+                      className={`w-full pl-8 pr-2 py-1.5 min-h-[38px] text-sm font-mono font-medium tabular-nums bg-[#F5F7FA] border border-[#DCE3EC] rounded-md text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none transition-colors ${cfg.focusBorder}`}
                     />
                   </div>
 
@@ -308,10 +308,10 @@ export function RatesBar({
                     onClick={() => void handleCopyQuick(cfg, value)}
                     aria-label={`Copiar resultado rápido de ${cfg.label}`}
                     title="Copiar resultado"
-                    className="p-2 min-w-[36px] min-h-[38px] flex items-center justify-center rounded-md text-[#50605A] hover:text-[#111B18] hover:bg-[#EFF2F0] transition-colors cursor-pointer shrink-0"
+                    className="p-2 min-w-[36px] min-h-[38px] flex items-center justify-center rounded-md text-[#475569] hover:text-[#0F172A] hover:bg-[#EEF2F6] transition-colors cursor-pointer shrink-0"
                   >
                     {copiedKey === cfg.key ? (
-                      <Check className="w-3.5 h-3.5 text-[#0F6B4D]" />
+                      <Check className="w-3.5 h-3.5 text-[#155EEF]" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -323,13 +323,13 @@ export function RatesBar({
         })}
       </div>
 
-      <div className="px-5 py-2.5 bg-[#F6F7F6] border-t border-[#DDE2DF] flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-[#50605A]">
+      <div className="px-5 py-2.5 bg-[#F5F7FA] border-t border-[#DCE3EC] flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-[#475569]">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span>Actualización: {formatUpdatedLabel(rates.updatedAt)}</span>
           {lastError && (
             <>
               <span aria-hidden="true">·</span>
-              <span className="text-[#9A5B13]">{lastError}</span>
+              <span className="text-[#B86500]">{lastError}</span>
             </>
           )}
         </div>
@@ -337,7 +337,7 @@ export function RatesBar({
           <button
             type="button"
             onClick={onResetOverrides}
-            className="inline-flex items-center gap-1.5 font-medium text-[#0F6B4D] hover:underline cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 font-medium text-[#155EEF] hover:underline cursor-pointer whitespace-nowrap"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Usar tasas en línea</span>

@@ -128,9 +128,9 @@ export function HistoryView({
 
   if (records.length === 0) {
     return (
-      <div className="bg-white border border-[#DDE2DF] rounded-xl p-10 text-center space-y-4">
-        <h1 className="text-xl font-semibold text-[#111B18]">Historial de operaciones</h1>
-        <p className="text-sm text-[#50605A] max-w-md mx-auto">
+      <div className="bg-white border border-[#DCE3EC] rounded-xl p-10 text-center space-y-4">
+        <h1 className="text-xl font-semibold text-[#0F172A]">Historial de operaciones</h1>
+        <p className="text-sm text-[#475569] max-w-md mx-auto">
           Aún no tienes operaciones guardadas. Guarda conversiones o cobros desde las otras
           pestañas para llevar el control y cierre de tu día en este dispositivo.
         </p>
@@ -138,7 +138,7 @@ export function HistoryView({
           <button
             type="button"
             onClick={onGoToConverter}
-            className="inline-flex items-center justify-center px-5 py-2.5 min-h-[42px] text-sm font-medium text-white bg-[#0F6B4D] hover:bg-[#0B523B] rounded-lg transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center px-5 py-2.5 min-h-[42px] text-sm font-medium text-white bg-[#155EEF] hover:bg-[#0E46B8] rounded-lg transition-colors cursor-pointer"
           >
             Ir al conversor
           </button>
@@ -151,10 +151,10 @@ export function HistoryView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#111B18]">
+          <h1 className="text-xl font-semibold tracking-tight text-[#0F172A]">
             Historial de operaciones
           </h1>
-          <p className="mt-1 text-sm text-[#50605A]">
+          <p className="mt-1 text-sm text-[#475569]">
             Registros guardados localmente en tu navegador para consulta y cierre rápido.
           </p>
         </div>
@@ -162,7 +162,7 @@ export function HistoryView({
           <button
             type="button"
             onClick={() => void handleCopySummary()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-sm font-medium text-white bg-[#0F6B4D] hover:bg-[#0B523B] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-sm font-medium text-white bg-[#155EEF] hover:bg-[#0E46B8] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
           >
             <Copy className="w-4 h-4" />
             <span>Copiar cierre</span>
@@ -170,7 +170,7 @@ export function HistoryView({
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-sm font-medium text-[#111B18] bg-white hover:bg-[#EFF2F0] border border-[#DDE2DF] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-sm font-medium text-[#0F172A] bg-white hover:bg-[#EEF2F6] border border-[#DCE3EC] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
           >
             <Download className="w-4 h-4" />
             <span>CSV</span>
@@ -190,7 +190,7 @@ export function HistoryView({
               <button
                 type="button"
                 onClick={() => setConfirmClear(false)}
-                className="px-2.5 py-2 min-h-[40px] text-xs font-medium text-[#50605A] hover:text-[#111B18] cursor-pointer"
+                className="px-2.5 py-2 min-h-[40px] text-xs font-medium text-[#475569] hover:text-[#0F172A] cursor-pointer"
               >
                 Cancelar
               </button>
@@ -199,7 +199,7 @@ export function HistoryView({
             <button
               type="button"
               onClick={() => setConfirmClear(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] text-sm font-medium text-[#50605A] hover:text-[#B42318] bg-white border border-[#DDE2DF] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] text-sm font-medium text-[#475569] hover:text-[#B42318] bg-white border border-[#DCE3EC] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
             >
               <Trash2 className="w-4 h-4" />
               <span>Limpiar</span>
@@ -209,37 +209,37 @@ export function HistoryView({
       </div>
 
       {/* Summary Totals */}
-      <div className="bg-white border border-[#DDE2DF] rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[#DDE2DF]">
+      <div className="bg-white border border-[#DCE3EC] rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-[#DCE3EC]">
         <div className="p-4 sm:p-5">
-          <div className="text-xs text-[#50605A]">Operaciones</div>
-          <div className="mt-1 text-2xl font-mono font-semibold tabular-nums text-[#111B18]">
+          <div className="text-xs text-[#475569]">Operaciones</div>
+          <div className="mt-1 text-2xl font-mono font-semibold tabular-nums text-[#0F172A]">
             {totals.count}
           </div>
         </div>
         <div className="p-4 sm:p-5">
-          <div className="text-xs text-[#50605A]">Total en Bolívares</div>
-          <div className="mt-1 text-2xl font-mono font-semibold tabular-nums text-[#111B18]">
+          <div className="text-xs text-[#475569]">Total en Bolívares</div>
+          <div className="mt-1 text-2xl font-mono font-semibold tabular-nums text-[#0F172A]">
             {formatBs(totals.ves, formatMode)}
           </div>
         </div>
         <div className="p-4 sm:p-5">
-          <div className="text-xs text-[#50605A]">Equivalente USD BCV</div>
-          <div className="mt-1 text-2xl font-mono font-semibold tabular-nums text-[#0F6B4D]">
+          <div className="text-xs text-[#475569]">Equivalente USD BCV</div>
+          <div className="mt-1 text-2xl font-mono font-semibold tabular-nums text-[#155EEF]">
             ${formatNumber(totals.usdBcv, 2, formatMode)}
           </div>
         </div>
         <div className="p-4 sm:p-5">
-          <div className="text-xs text-[#50605A]">Equivalente USDT</div>
-          <div className="mt-1 text-2xl font-mono font-semibold tabular-nums text-[#9A5B13]">
+          <div className="text-xs text-[#475569]">Equivalente USDT</div>
+          <div className="mt-1 text-2xl font-mono font-semibold tabular-nums text-[#B86500]">
             {formatNumber(totals.usdt, 2, formatMode)} USDT
           </div>
         </div>
       </div>
 
       {/* Filter & Ledger */}
-      <div className="bg-white border border-[#DDE2DF] rounded-xl overflow-hidden">
-        <div className="px-4 sm:px-5 py-3.5 border-b border-[#DDE2DF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-1 p-1 bg-[#EFF2F0] rounded-lg w-fit">
+      <div className="bg-white border border-[#DCE3EC] rounded-xl overflow-hidden">
+        <div className="px-4 sm:px-5 py-3.5 border-b border-[#DCE3EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-1 p-1 bg-[#EEF2F6] rounded-lg w-fit">
             {(
               [
                 { id: 'all', label: 'Todas' },
@@ -254,8 +254,8 @@ export function HistoryView({
                 onClick={() => setFilter(tab.id)}
                 className={`px-3 py-1.5 min-h-[34px] text-xs font-medium rounded-md cursor-pointer whitespace-nowrap ${
                   filter === tab.id
-                    ? 'bg-white text-[#111B18] shadow-xs'
-                    : 'text-[#50605A] hover:text-[#111B18]'
+                    ? 'bg-white text-[#0F172A] shadow-xs'
+                    : 'text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 {tab.label}
@@ -264,13 +264,13 @@ export function HistoryView({
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-[#6E7E78] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar concepto o tasa..."
-              className="w-full pl-9 pr-3 py-2 min-h-[38px] text-sm bg-[#F6F7F6] border border-[#DDE2DF] rounded-lg focus:bg-white focus:border-[#0F6B4D] focus:outline-none"
+              className="w-full pl-9 pr-3 py-2 min-h-[38px] text-sm bg-[#F5F7FA] border border-[#DCE3EC] rounded-lg focus:bg-white focus:border-[#155EEF] focus:outline-none"
             />
           </div>
         </div>
@@ -278,7 +278,7 @@ export function HistoryView({
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-[#F6F7F6] text-[#50605A] text-xs font-medium border-b border-[#DDE2DF]">
+              <tr className="bg-[#F5F7FA] text-[#475569] text-xs font-medium border-b border-[#DCE3EC]">
                 <th className="py-2.5 px-4 text-left">Hora</th>
                 <th className="py-2.5 px-4 text-left">Operación</th>
                 <th className="py-2.5 px-4 text-left">Tasa</th>
@@ -288,22 +288,22 @@ export function HistoryView({
                 <th className="py-2.5 px-4 text-right w-12"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DDE2DF]">
+            <tbody className="divide-y divide-[#DCE3EC]">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-sm text-[#6E7E78]">
+                  <td colSpan={7} className="py-8 text-center text-sm text-[#64748B]">
                     Ninguna operación coincide con el filtro actual.
                   </td>
                 </tr>
               ) : (
                 filtered.map((rec) => (
-                  <tr key={rec.id} className="hover:bg-[#F6F7F6]/60 transition-colors">
-                    <td className="py-3 px-4 font-mono text-xs tabular-nums text-[#6E7E78] whitespace-nowrap">
+                  <tr key={rec.id} className="hover:bg-[#F5F7FA]/60 transition-colors">
+                    <td className="py-3 px-4 font-mono text-xs tabular-nums text-[#64748B] whitespace-nowrap">
                       {formatShortTime(rec.createdAt)}
                     </td>
                     <td className="py-3 px-4 min-w-[160px]">
-                      <div className="font-medium text-[#111B18]">{rec.concept}</div>
-                      <div className="text-xs text-[#6E7E78]">
+                      <div className="font-medium text-[#0F172A]">{rec.concept}</div>
+                      <div className="text-xs text-[#64748B]">
                         {rec.type === 'cobro'
                           ? 'Cobro'
                           : rec.type === 'division'
@@ -314,19 +314,19 @@ export function HistoryView({
                         {rec.details ? ` · ${rec.details}` : ''}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-xs text-[#50605A] whitespace-nowrap">
+                    <td className="py-3 px-4 text-xs text-[#475569] whitespace-nowrap">
                       <div>{getRateLabel(rec.rateKey)}</div>
-                      <div className="font-mono tabular-nums text-[#6E7E78]">
+                      <div className="font-mono tabular-nums text-[#64748B]">
                         {formatRate(rec.rateUsed, formatMode)}
                       </div>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-[#111B18] whitespace-nowrap">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-[#0F172A] whitespace-nowrap">
                       {formatCurrency(rec.inputAmount, rec.inputCurrency, formatMode)}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono font-semibold tabular-nums text-[#111B18] whitespace-nowrap">
+                    <td className="py-3 px-4 text-right font-mono font-semibold tabular-nums text-[#0F172A] whitespace-nowrap">
                       {formatBs(rec.totalVes, formatMode)}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-[#0F6B4D] hidden md:table-cell whitespace-nowrap">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-[#155EEF] hidden md:table-cell whitespace-nowrap">
                       ${formatNumber(rec.totalUsdBcv, 2, formatMode)}
                     </td>
                     <td className="py-3 px-4 text-right">
@@ -334,7 +334,7 @@ export function HistoryView({
                         type="button"
                         onClick={() => onDeleteRecord(rec.id)}
                         aria-label={`Eliminar ${rec.concept}`}
-                        className="p-1.5 text-[#6E7E78] hover:text-[#B42318] rounded cursor-pointer"
+                        className="p-1.5 text-[#64748B] hover:text-[#B42318] rounded cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

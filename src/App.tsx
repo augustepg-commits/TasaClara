@@ -131,7 +131,7 @@ export default function App() {
   const showFullRatesBar = activeView === 'converter' || ratesExpanded;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F7F6] text-[#111B18]">
+    <div className="min-h-screen flex flex-col bg-[#F5F7FA] text-[#0F172A]">
       <Header
         activeView={activeView}
         onChangeView={handleChangeView}
@@ -153,7 +153,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setRatesExpanded(false)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#50605A] hover:text-[#111B18] cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#475569] hover:text-[#0F172A] cursor-pointer"
                 >
                   <span>Ocultar panel de tasas</span>
                   <ChevronUp className="w-3.5 h-3.5" />
@@ -170,31 +170,31 @@ export default function App() {
             />
           </div>
         ) : (
-          <div className="bg-white border border-[#DDE2DF] rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs">
+          <div className="bg-white border border-[#DCE3EC] rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-xs">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono tabular-nums">
               <span>
-                <strong className="font-sans font-semibold text-[#0F6B4D]">BCV:</strong>{' '}
+                <strong className="font-sans font-semibold text-[#155EEF]">BCV:</strong>{' '}
                 {formatRate(rates.usdBcv, formatMode)}
               </span>
-              <span aria-hidden="true" className="text-[#DDE2DF]">
+              <span aria-hidden="true" className="text-[#DCE3EC]">
                 ·
               </span>
               <span>
-                <strong className="font-sans font-semibold text-[#1D4E7A]">EUR:</strong>{' '}
+                <strong className="font-sans font-semibold text-[#1E3A8A]">EUR:</strong>{' '}
                 {formatRate(rates.eurBcv, formatMode)}
               </span>
-              <span aria-hidden="true" className="text-[#DDE2DF]">
+              <span aria-hidden="true" className="text-[#DCE3EC]">
                 ·
               </span>
               <span>
-                <strong className="font-sans font-semibold text-[#9A5B13]">USDT:</strong>{' '}
+                <strong className="font-sans font-semibold text-[#B86500]">USDT:</strong>{' '}
                 {formatRate(rates.usdtVes, formatMode)}
               </span>
             </div>
             <button
               type="button"
               onClick={() => setRatesExpanded(true)}
-              className="inline-flex items-center gap-1 font-medium text-[#0F6B4D] hover:underline cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1 font-medium text-[#155EEF] hover:underline cursor-pointer whitespace-nowrap"
             >
               <span>Editar o convertir</span>
               <ChevronDown className="w-3.5 h-3.5" />
@@ -247,21 +247,21 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-[#DDE2DF] bg-white mt-auto">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#50605A]">
+      <footer className="border-t border-[#DCE3EC] bg-white mt-auto">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#475569]">
           <p>
             TasaClara · Referencia informativa y editable para comercio diario en Venezuela.
             Verifica siempre las tasas oficiales publicadas por el BCV antes de facturar.
           </p>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-[#6E7E78]">Formato:</span>
+            <span className="text-[#64748B]">Formato:</span>
             <button
               type="button"
               onClick={() => handleToggleFormat('es-VE')}
               className={`px-2 py-1 rounded font-mono cursor-pointer transition-colors ${
                 formatMode === 'es-VE'
-                  ? 'bg-[#E9F3EF] text-[#0F6B4D] font-semibold'
-                  : 'hover:text-[#111B18]'
+                  ? 'bg-[#EBF2FE] text-[#155EEF] font-semibold'
+                  : 'hover:text-[#0F172A]'
               }`}
             >
               1.234,56
@@ -271,8 +271,8 @@ export default function App() {
               onClick={() => handleToggleFormat('en-US')}
               className={`px-2 py-1 rounded font-mono cursor-pointer transition-colors ${
                 formatMode === 'en-US'
-                  ? 'bg-[#E9F3EF] text-[#0F6B4D] font-semibold'
-                  : 'hover:text-[#111B18]'
+                  ? 'bg-[#EBF2FE] text-[#155EEF] font-semibold'
+                  : 'hover:text-[#0F172A]'
               }`}
             >
               1,234.56
@@ -285,7 +285,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-[#111B18] text-white text-xs sm:text-sm font-medium rounded-lg shadow-lg pointer-events-none max-w-[92vw] text-center"
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-[#0F172A] text-white text-xs sm:text-sm font-medium rounded-lg shadow-lg pointer-events-none max-w-[92vw] text-center"
         >
           {toast}
         </div>

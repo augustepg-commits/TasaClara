@@ -165,21 +165,21 @@ export function ConverterView({
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Input Control Panel */}
-        <div className="lg:col-span-5 bg-white border border-[#DDE2DF] rounded-xl p-5 sm:p-6 space-y-5">
+        <div className="lg:col-span-5 bg-white border border-[#DCE3EC] rounded-xl p-5 sm:p-6 space-y-5">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight text-[#111B18]">
+            <h1 className="text-xl font-semibold tracking-tight text-[#0F172A]">
               Conversor de operaciones
             </h1>
-            <p className="mt-1 text-sm text-[#50605A]">
+            <p className="mt-1 text-sm text-[#475569]">
               Calcula al instante en bolívares a tasa BCV, euro oficial y par USDT/Bs.
             </p>
           </div>
 
           <div className="space-y-2">
-            <span className="block text-xs font-medium text-[#50605A]">
+            <span className="block text-xs font-medium text-[#475569]">
               Moneda de entrada
             </span>
-            <div className="grid grid-cols-4 gap-1 p-1 bg-[#EFF2F0] rounded-lg">
+            <div className="grid grid-cols-4 gap-1 p-1 bg-[#EEF2F6] rounded-lg">
               {CURRENCIES.map((item) => {
                 const active = currency === item.code;
                 return (
@@ -189,8 +189,8 @@ export function ConverterView({
                     onClick={() => setCurrency(item.code)}
                     className={`py-2 min-h-[40px] text-sm font-medium rounded-md transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                       active
-                        ? 'bg-white text-[#111B18] shadow-xs'
-                        : 'text-[#50605A] hover:text-[#111B18]'
+                        ? 'bg-white text-[#0F172A] shadow-xs'
+                        : 'text-[#475569] hover:text-[#0F172A]'
                     }`}
                   >
                     {item.short}
@@ -203,12 +203,12 @@ export function ConverterView({
           <div className="space-y-2">
             <label
               htmlFor="converter-amount"
-              className="block text-xs font-medium text-[#50605A]"
+              className="block text-xs font-medium text-[#475569]"
             >
               Monto en {getCurrencyLabel(currency)}
             </label>
             <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-base font-mono font-medium text-[#6E7E78] pointer-events-none">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-base font-mono font-medium text-[#64748B] pointer-events-none">
                 {CURRENCIES.find((c) => c.code === currency)?.symbol}
               </span>
               <input
@@ -218,7 +218,7 @@ export function ConverterView({
                 value={amountInput}
                 onChange={(e) => setAmountInput(e.target.value)}
                 placeholder="0,00"
-                className={`w-full pr-4 py-3.5 min-h-[56px] text-3xl font-mono font-semibold tabular-nums bg-[#F6F7F6] border border-[#DDE2DF] rounded-lg text-[#111B18] focus:bg-white focus:border-[#0F6B4D] focus:outline-none transition-colors ${
+                className={`w-full pr-4 py-3.5 min-h-[56px] text-3xl font-mono font-semibold tabular-nums bg-[#F5F7FA] border border-[#DCE3EC] rounded-lg text-[#0F172A] focus:bg-white focus:border-[#155EEF] focus:outline-none transition-colors ${
                   currency === 'USDT' ? 'pl-16' : currency === 'VES' ? 'pl-14' : 'pl-10'
                 }`}
               />
@@ -230,7 +230,7 @@ export function ConverterView({
                   key={preset}
                   type="button"
                   onClick={() => setAmountInput(String(preset))}
-                  className="px-3 py-1.5 min-h-[34px] text-xs font-mono font-medium tabular-nums bg-[#F6F7F6] hover:bg-[#EFF2F0] border border-[#DDE2DF] text-[#111B18] rounded-md transition-colors cursor-pointer"
+                  className="px-3 py-1.5 min-h-[34px] text-xs font-mono font-medium tabular-nums bg-[#F5F7FA] hover:bg-[#EEF2F6] border border-[#DCE3EC] text-[#0F172A] rounded-md transition-colors cursor-pointer"
                 >
                   {currency === 'VES'
                     ? `Bs. ${formatNumber(preset, 0, formatMode)}`
@@ -245,7 +245,7 @@ export function ConverterView({
                 <button
                   type="button"
                   onClick={() => setAmountInput('')}
-                  className="px-3 py-1.5 min-h-[34px] text-xs font-medium text-[#50605A] hover:text-[#111B18] cursor-pointer"
+                  className="px-3 py-1.5 min-h-[34px] text-xs font-medium text-[#475569] hover:text-[#0F172A] cursor-pointer"
                 >
                   Limpiar
                 </button>
@@ -256,7 +256,7 @@ export function ConverterView({
           <div className="space-y-2">
             <label
               htmlFor="converter-concept"
-              className="block text-xs font-medium text-[#50605A]"
+              className="block text-xs font-medium text-[#475569]"
             >
               Concepto o referencia (opcional)
             </label>
@@ -266,26 +266,26 @@ export function ConverterView({
               value={concept}
               onChange={(e) => setConcept(e.target.value)}
               placeholder="Ej. Venta mostrador, factura 104, abono..."
-              className="w-full px-3.5 py-2.5 min-h-[42px] text-sm bg-white border border-[#DDE2DF] rounded-lg text-[#111B18] placeholder:text-[#6E7E78] focus:border-[#0F6B4D] focus:outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[42px] text-sm bg-white border border-[#DCE3EC] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:border-[#155EEF] focus:outline-none"
             />
           </div>
 
-          <div className="pt-1 border-t border-[#DDE2DF] flex flex-wrap items-center gap-x-6 gap-y-3">
-            <label className="inline-flex items-center gap-2.5 text-sm text-[#111B18] cursor-pointer select-none min-h-[36px]">
+          <div className="pt-1 border-t border-[#DCE3EC] flex flex-wrap items-center gap-x-6 gap-y-3">
+            <label className="inline-flex items-center gap-2.5 text-sm text-[#0F172A] cursor-pointer select-none min-h-[36px]">
               <input
                 type="checkbox"
                 checked={applyIva}
                 onChange={(e) => setApplyIva(e.target.checked)}
-                className="w-4 h-4 accent-[#0F6B4D] rounded"
+                className="w-4 h-4 accent-[#155EEF] rounded"
               />
               <span>Sumar IVA (16%)</span>
             </label>
-            <label className="inline-flex items-center gap-2.5 text-sm text-[#111B18] cursor-pointer select-none min-h-[36px]">
+            <label className="inline-flex items-center gap-2.5 text-sm text-[#0F172A] cursor-pointer select-none min-h-[36px]">
               <input
                 type="checkbox"
                 checked={applyIgtf}
                 onChange={(e) => setApplyIgtf(e.target.checked)}
-                className="w-4 h-4 accent-[#0F6B4D] rounded"
+                className="w-4 h-4 accent-[#155EEF] rounded"
               />
               <span>Sumar IGTF (3%)</span>
             </label>
@@ -297,7 +297,7 @@ export function ConverterView({
               onClick={() =>
                 void copyText(buildSummaryMessage(), 'summary', 'Resumen copiado para WhatsApp.')
               }
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-medium text-white bg-[#0F6B4D] hover:bg-[#0B523B] rounded-lg transition-colors cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-medium text-white bg-[#155EEF] hover:bg-[#0E46B8] rounded-lg transition-colors cursor-pointer"
             >
               {copiedId === 'summary' ? (
                 <Check className="w-4 h-4" />
@@ -309,7 +309,7 @@ export function ConverterView({
             <button
               type="button"
               onClick={handleSave}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-medium text-[#111B18] bg-[#F6F7F6] hover:bg-[#EFF2F0] border border-[#DDE2DF] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-sm font-medium text-[#0F172A] bg-[#F5F7FA] hover:bg-[#EEF2F6] border border-[#DCE3EC] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
             >
               <BookmarkPlus className="w-4 h-4" />
               <span>Guardar</span>
@@ -318,13 +318,13 @@ export function ConverterView({
         </div>
 
         {/* Right: Simultaneous Equivalents Ledger */}
-        <div className="lg:col-span-7 bg-white border border-[#DDE2DF] rounded-xl overflow-hidden">
-          <div className="px-5 sm:px-6 py-4 border-b border-[#DDE2DF] flex flex-wrap items-center justify-between gap-2">
+        <div className="lg:col-span-7 bg-white border border-[#DCE3EC] rounded-xl overflow-hidden">
+          <div className="px-5 sm:px-6 py-4 border-b border-[#DCE3EC] flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-semibold text-[#111B18]">
+              <h2 className="text-base font-semibold text-[#0F172A]">
                 Equivalentes simultáneos
               </h2>
-              <p className="text-xs text-[#50605A] mt-0.5">
+              <p className="text-xs text-[#475569] mt-0.5">
                 {currency === 'VES'
                   ? `Montos divisas para ${formatBs(totalAmount, formatMode)}`
                   : `Total calculado sobre ${formatCurrency(totalAmount, currency, formatMode)}`}
@@ -334,7 +334,7 @@ export function ConverterView({
               <button
                 type="button"
                 onClick={() => onGoToCheckout(totalAmount, currency)}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0F6B4D] hover:underline cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#155EEF] hover:underline cursor-pointer whitespace-nowrap"
               >
                 <span>Pasar a cobro y vuelto</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -343,7 +343,7 @@ export function ConverterView({
           </div>
 
           {(applyIva || applyIgtf) && (
-            <div className="px-5 sm:px-6 py-3 bg-[#F6F7F6] border-b border-[#DDE2DF] flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-mono tabular-nums text-[#50605A]">
+            <div className="px-5 sm:px-6 py-3 bg-[#F5F7FA] border-b border-[#DCE3EC] flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-mono tabular-nums text-[#475569]">
               <span>Base: {formatCurrency(baseAmount, currency, formatMode)}</span>
               {applyIva && (
                 <span>IVA 16%: +{formatCurrency(ivaAmount, currency, formatMode)}</span>
@@ -351,14 +351,14 @@ export function ConverterView({
               {applyIgtf && (
                 <span>IGTF 3%: +{formatCurrency(igtfAmount, currency, formatMode)}</span>
               )}
-              <span className="text-[#111B18] font-semibold">
+              <span className="text-[#0F172A] font-semibold">
                 Total: {formatCurrency(totalAmount, currency, formatMode)}
               </span>
             </div>
           )}
 
           {currency === 'VES' ? (
-            <div className="divide-y divide-[#DDE2DF]">
+            <div className="divide-y divide-[#DCE3EC]">
               {[
                 {
                   id: 'ves-usd',
@@ -366,7 +366,7 @@ export function ConverterView({
                   rateNote: `Tasa ${formatRate(rates.usdBcv, formatMode)} Bs.`,
                   valueText: `$${formatNumber(conversions.usdEquiv, 2, formatMode)}`,
                   rawCopy: formatNumber(conversions.usdEquiv, 2, formatMode),
-                  accent: 'text-[#0F6B4D]',
+                  accent: 'text-[#155EEF]',
                   sub: 'Referencia oficial para facturación y puntos de venta',
                 },
                 {
@@ -375,7 +375,7 @@ export function ConverterView({
                   rateNote: `Tasa ${formatRate(rates.eurBcv, formatMode)} Bs.`,
                   valueText: `€${formatNumber(conversions.eurEquiv, 2, formatMode)}`,
                   rawCopy: formatNumber(conversions.eurEquiv, 2, formatMode),
-                  accent: 'text-[#1D4E7A]',
+                  accent: 'text-[#1E3A8A]',
                   sub: 'Para operaciones referenciadas al euro oficial',
                 },
                 {
@@ -384,35 +384,35 @@ export function ConverterView({
                   rateNote: `Tasa ${formatRate(rates.usdtVes, formatMode)} Bs.`,
                   valueText: `${formatNumber(conversions.usdtEquiv, 2, formatMode)} USDT`,
                   rawCopy: formatNumber(conversions.usdtEquiv, 2, formatMode),
-                  accent: 'text-[#9A5B13]',
+                  accent: 'text-[#B86500]',
                   sub: 'Poder de compra real en el par USDT/bolívares',
                 },
               ].map((row) => (
                 <div
                   key={row.id}
-                  className="px-5 sm:px-6 py-5 flex items-center justify-between gap-4 hover:bg-[#F6F7F6]/60 transition-colors"
+                  className="px-5 sm:px-6 py-5 flex items-center justify-between gap-4 hover:bg-[#F5F7FA]/60 transition-colors"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span className={`text-sm font-semibold ${row.accent}`}>{row.label}</span>
-                      <span className="text-xs font-mono tabular-nums text-[#6E7E78]">
+                      <span className="text-xs font-mono tabular-nums text-[#64748B]">
                         {row.rateNote}
                       </span>
                     </div>
-                    <p className="text-xs text-[#50605A] mt-1">{row.sub}</p>
+                    <p className="text-xs text-[#475569] mt-1">{row.sub}</p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="text-2xl sm:text-[26px] font-mono font-semibold tabular-nums text-[#111B18]">
+                    <span className="text-2xl sm:text-[26px] font-mono font-semibold tabular-nums text-[#0F172A]">
                       {row.valueText}
                     </span>
                     <button
                       type="button"
                       onClick={() => void copyText(row.rawCopy, row.id, 'Monto copiado.')}
                       aria-label={`Copiar ${row.label}`}
-                      className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg text-[#50605A] hover:text-[#111B18] hover:bg-[#EFF2F0] transition-colors cursor-pointer"
+                      className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#EEF2F6] transition-colors cursor-pointer"
                     >
                       {copiedId === row.id ? (
-                        <Check className="w-4 h-4 text-[#0F6B4D]" />
+                        <Check className="w-4 h-4 text-[#155EEF]" />
                       ) : (
                         <Copy className="w-4 h-4" />
                       )}
@@ -422,14 +422,14 @@ export function ConverterView({
               ))}
             </div>
           ) : (
-            <div className="divide-y divide-[#DDE2DF]">
+            <div className="divide-y divide-[#DCE3EC]">
               {[
                 {
                   id: 'fx-usd',
                   label: 'Tasa BCV USD',
                   rateNote: `${formatRate(rates.usdBcv, formatMode)} Bs./$`,
                   ves: conversions.vesFromUsd,
-                  accent: 'text-[#0F6B4D]',
+                  accent: 'text-[#155EEF]',
                   isMatched: currency === 'USD',
                   diffNote:
                     currency === 'USD'
@@ -441,7 +441,7 @@ export function ConverterView({
                   label: 'Tasa BCV EUR',
                   rateNote: `${formatRate(rates.eurBcv, formatMode)} Bs./€`,
                   ves: conversions.vesFromEur,
-                  accent: 'text-[#1D4E7A]',
+                  accent: 'text-[#1E3A8A]',
                   isMatched: currency === 'EUR',
                   diffNote:
                     rates.usdBcv > 0
@@ -453,7 +453,7 @@ export function ConverterView({
                   label: 'Par USDT / Bs.',
                   rateNote: `${formatRate(rates.usdtVes, formatMode)} Bs./USDT`,
                   ves: conversions.vesFromUsdt,
-                  accent: 'text-[#9A5B13]',
+                  accent: 'text-[#B86500]',
                   isMatched: currency === 'USDT',
                   diffNote:
                     rates.usdBcv > 0
@@ -464,20 +464,20 @@ export function ConverterView({
                 <div
                   key={row.id}
                   className={`px-5 sm:px-6 py-5 flex items-center justify-between gap-4 transition-colors ${
-                    row.isMatched ? 'bg-[#E9F3EF]/35' : 'hover:bg-[#F6F7F6]/60'
+                    row.isMatched ? 'bg-[#EBF2FE]/35' : 'hover:bg-[#F5F7FA]/60'
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span className={`text-sm font-semibold ${row.accent}`}>{row.label}</span>
-                      <span aria-hidden="true" className="text-[#DDE2DF]">
+                      <span aria-hidden="true" className="text-[#DCE3EC]">
                         ·
                       </span>
-                      <span className="text-xs font-mono tabular-nums text-[#50605A]">
+                      <span className="text-xs font-mono tabular-nums text-[#475569]">
                         {row.rateNote}
                       </span>
                     </div>
-                    <p className="text-xs text-[#6E7E78] mt-1 font-mono tabular-nums">
+                    <p className="text-xs text-[#64748B] mt-1 font-mono tabular-nums">
                       {row.diffNote}
                       {!row.isMatched && (
                         <>
@@ -497,7 +497,7 @@ export function ConverterView({
                     </p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="text-2xl sm:text-[26px] font-mono font-semibold tabular-nums text-[#111B18]">
+                    <span className="text-2xl sm:text-[26px] font-mono font-semibold tabular-nums text-[#0F172A]">
                       {formatBs(row.ves, formatMode)}
                     </span>
                     <button
@@ -510,10 +510,10 @@ export function ConverterView({
                         )
                       }
                       aria-label={`Copiar monto en bolívares a ${row.label}`}
-                      className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg text-[#50605A] hover:text-[#111B18] hover:bg-[#EFF2F0] transition-colors cursor-pointer"
+                      className="p-2 min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#EEF2F6] transition-colors cursor-pointer"
                     >
                       {copiedId === row.id ? (
-                        <Check className="w-4 h-4 text-[#0F6B4D]" />
+                        <Check className="w-4 h-4 text-[#155EEF]" />
                       ) : (
                         <Copy className="w-4 h-4" />
                       )}
@@ -526,22 +526,22 @@ export function ConverterView({
 
           {/* Cross-currency quick note when entering FX */}
           {currency !== 'VES' && (
-            <div className="px-5 sm:px-6 py-4 bg-[#F6F7F6] border-t border-[#DDE2DF] grid grid-cols-3 gap-4 text-xs">
+            <div className="px-5 sm:px-6 py-4 bg-[#F5F7FA] border-t border-[#DCE3EC] grid grid-cols-3 gap-4 text-xs">
               <div>
-                <div className="text-[#6E7E78]">En USD BCV</div>
-                <div className="mt-0.5 font-mono font-semibold tabular-nums text-[#111B18]">
+                <div className="text-[#64748B]">En USD BCV</div>
+                <div className="mt-0.5 font-mono font-semibold tabular-nums text-[#0F172A]">
                   ${formatNumber(conversions.usdEquiv, 2, formatMode)}
                 </div>
               </div>
               <div>
-                <div className="text-[#6E7E78]">En EUR BCV</div>
-                <div className="mt-0.5 font-mono font-semibold tabular-nums text-[#111B18]">
+                <div className="text-[#64748B]">En EUR BCV</div>
+                <div className="mt-0.5 font-mono font-semibold tabular-nums text-[#0F172A]">
                   €{formatNumber(conversions.eurEquiv, 2, formatMode)}
                 </div>
               </div>
               <div>
-                <div className="text-[#6E7E78]">En USDT real</div>
-                <div className="mt-0.5 font-mono font-semibold tabular-nums text-[#111B18]">
+                <div className="text-[#64748B]">En USDT real</div>
+                <div className="mt-0.5 font-mono font-semibold tabular-nums text-[#0F172A]">
                   {formatNumber(conversions.usdtEquiv, 2, formatMode)} USDT
                 </div>
               </div>
@@ -551,19 +551,19 @@ export function ConverterView({
       </div>
 
       {/* Reference Table */}
-      <section className="bg-white border border-[#DDE2DF] rounded-xl overflow-hidden">
-        <div className="px-5 sm:px-6 py-4 border-b border-[#DDE2DF] flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-semibold text-[#111B18]">
+      <section className="bg-white border border-[#DCE3EC] rounded-xl overflow-hidden">
+        <div className="px-5 sm:px-6 py-4 border-b border-[#DCE3EC] flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-semibold text-[#0F172A]">
             Tabla rápida de montos frecuentes
           </h2>
-          <span className="text-xs text-[#50605A]">
+          <span className="text-xs text-[#475569]">
             Haz clic en cualquier fila para cargarla en el conversor
           </span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-[#F6F7F6] text-[#50605A] text-xs font-medium border-b border-[#DDE2DF]">
+              <tr className="bg-[#F5F7FA] text-[#475569] text-xs font-medium border-b border-[#DCE3EC]">
                 <th className="py-2.5 px-5 text-left">Monto base</th>
                 <th className="py-2.5 px-5 text-right">Bs. a BCV USD</th>
                 <th className="py-2.5 px-5 text-right">Bs. a BCV EUR</th>
@@ -573,7 +573,7 @@ export function ConverterView({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DDE2DF]">
+            <tbody className="divide-y divide-[#DCE3EC]">
               {TABLE_REFERENCES.map((amt) => {
                 const usdBs = amt * rates.usdBcv;
                 const eurBs = amt * rates.eurBcv;
@@ -586,21 +586,21 @@ export function ConverterView({
                       setCurrency('USD');
                       setAmountInput(String(amt));
                     }}
-                    className="hover:bg-[#E9F3EF]/40 transition-colors cursor-pointer"
+                    className="hover:bg-[#EBF2FE]/40 transition-colors cursor-pointer"
                   >
-                    <td className="py-2.5 px-5 font-mono font-semibold tabular-nums text-[#111B18]">
+                    <td className="py-2.5 px-5 font-mono font-semibold tabular-nums text-[#0F172A]">
                       ${amt}
                     </td>
-                    <td className="py-2.5 px-5 text-right font-mono tabular-nums text-[#111B18]">
+                    <td className="py-2.5 px-5 text-right font-mono tabular-nums text-[#0F172A]">
                       {formatBs(usdBs, formatMode)}
                     </td>
-                    <td className="py-2.5 px-5 text-right font-mono tabular-nums text-[#1D4E7A]">
+                    <td className="py-2.5 px-5 text-right font-mono tabular-nums text-[#1E3A8A]">
                       {formatBs(eurBs, formatMode)}
                     </td>
-                    <td className="py-2.5 px-5 text-right font-mono tabular-nums text-[#9A5B13]">
+                    <td className="py-2.5 px-5 text-right font-mono tabular-nums text-[#B86500]">
                       {formatBs(usdtBs, formatMode)}
                     </td>
-                    <td className="py-2.5 px-5 text-right font-mono tabular-nums text-[#50605A] hidden sm:table-cell">
+                    <td className="py-2.5 px-5 text-right font-mono tabular-nums text-[#475569] hidden sm:table-cell">
                       {diff >= 0 ? '+' : ''}
                       {formatBs(diff, formatMode)}
                     </td>
