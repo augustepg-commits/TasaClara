@@ -1,0 +1,6 @@
+{
+  "name": "TasaClara",
+  "description": "Calculadora cambiaria y de cobro para comercios en Venezuela: tasas oficiales BCV (USD y EUR), par USDT/Bs., vuelto mixto y brecha cambiaria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
