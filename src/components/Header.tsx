@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { ActiveView } from '../types/rates';
 
@@ -7,6 +8,23 @@ interface HeaderProps {
   onRefresh: () => void;
   isRefreshing: boolean;
   historyCount: number;
+}
+
+export const VIEW_HASHES: Record<ActiveView, string> = {
+  converter: 'conversor',
+  checkout: 'cobro',
+  split: 'dividir',
+  spread: 'brecha',
+  history: 'historial',
+};
+
+export function hashToView(hash: string): ActiveView {
+  const cleaned = hash.replace(/^#\/?/, '').toLowerCase();
+  if (cleaned === 'cobro' || cleaned === 'checkout') return 'checkout';
+  if (cleaned === 'dividir' || cleaned === 'split') return 'split';
+  if (cleaned === 'brecha' || cleaned === 'spread') return 'spread';
+  if (cleaned === 'historial' || cleaned === 'history') return 'history';
+  return 'converter';
 }
 
 const NAV_ITEMS: Array<{ id: ActiveView; label: string }> = [
@@ -27,14 +45,17 @@ export function Header({
   return (
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-[#DDE2DF]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
-        <button
-          type="button"
-          onClick={() => onChangeView('converter')}
+        <a
+          href={`#${VIEW_HASHES.converter}`}
+          onClick={(e) => {
+            e.preventDefault();
+            onChangeView('converter');
+          }}
           className="text-lg font-bold tracking-tight text-[#111B18] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F6B4D] rounded"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           TasaClara
-        </button>
+        </a>
 
         <nav
           aria-label="Navegación principal"
@@ -43,10 +64,14 @@ export function Header({
           {NAV_ITEMS.map((item) => {
             const isActive = activeView === item.id;
             return (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => onChangeView(item.id)}
+                href={`#${VIEW_HASHES[item.id]}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onChangeView(item.id);
+                }}
+                aria-current={isActive ? 'page' : undefined}
                 className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F6B4D] rounded ${
                   isActive
                     ? 'text-[#0F6B4D]'
@@ -65,7 +90,7 @@ export function Header({
                     className="absolute inset-x-0 -bottom-[17px] h-[2px] bg-[#0F6B4D]"
                   />
                 )}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -92,20 +117,35 @@ export function MobileNav({
   onChangeView,
   historyCount,
 }: Pick<HeaderProps, 'activeView' | 'onChangeView' | 'historyCount'>) {
+  const activeRef = useRef<HTMLAnchorElement | null>(null);
+
+  useEffect(() => {
+    activeRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
+  }, [activeView]);
+
   return (
     <nav
       aria-label="Navegación móvil"
       className="md:hidden bg-white border-b border-[#DDE2DF] overflow-x-auto"
     >
-      <div className="max-w-6xl mx-auto px-4 flex items-center gap-1 py-2">
+      <div className="max-w-6xl mx-auto px-3 flex items-center gap-1 py-2">
         {NAV_ITEMS.map((item) => {
           const isActive = activeView === item.id;
           return (
-            <button
+            <a
               key={item.id}
-              type="button"
-              onClick={() => onChangeView(item.id)}
-              className={`px-3 py-2 min-h-[40px] text-sm font-medium rounded-md whitespace-nowrap shrink-0 transition-colors duration-150 ${
+              ref={isActive ? activeRef : null}
+              href={`#${VIEW_HASHES[item.id]}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onChangeView(item.id);
+              }}
+              aria-current={isActive ? 'page' : undefined}
+              className={`px-2.5 py-2 min-h-[40px] inline-flex items-center text-[13px] font-medium rounded-md whitespace-nowrap shrink-0 transition-colors duration-150 ${
                 isActive
                   ? 'bg-[#E9F3EF] text-[#0F6B4D]'
                   : 'text-[#50605A] hover:text-[#111B18]'
@@ -113,7 +153,7 @@ export function MobileNav({
             >
               {item.label}
               {item.id === 'history' && historyCount > 0 ? ` (${historyCount})` : ''}
-            </button>
+            </a>
           );
         })}
       </div>
