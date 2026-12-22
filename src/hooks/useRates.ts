@@ -76,26 +76,26 @@ async function fetchPublicRatesFallback(): Promise<ApiRatesResponse | null> {
   let usdBcv: number | null = null;
   let usdSource: string | null = null;
   if (isPositiveNumber(usdFromDolarApi)) {
-    usdBcv = Number(usdFromDolarApi.toFixed(4));
+    usdBcv = Number(usdFromDolarApi.toFixed(2));
     usdSource = 'BCV (DolarApi)';
   } else if (isPositiveNumber(usdFromChitty)) {
-    usdBcv = Number(usdFromChitty.toFixed(4));
+    usdBcv = Number(usdFromChitty.toFixed(2));
     usdSource = 'BCV (chitty-bcv-api)';
   } else if (isPositiveNumber(usdFromLocal)) {
-    usdBcv = Number(usdFromLocal.toFixed(4));
+    usdBcv = Number(usdFromLocal.toFixed(2));
     usdSource = localJson?.usdSource || 'BCV (respaldo local)';
   }
 
   let eurBcv: number | null = null;
   let eurSource: string | null = null;
   if (isPositiveNumber(eurFromDolarApi)) {
-    eurBcv = Number(eurFromDolarApi.toFixed(4));
+    eurBcv = Number(eurFromDolarApi.toFixed(2));
     eurSource = 'BCV EUR (DolarApi)';
   } else if (isPositiveNumber(eurFromChitty)) {
-    eurBcv = Number(eurFromChitty.toFixed(4));
+    eurBcv = Number(eurFromChitty.toFixed(2));
     eurSource = 'BCV EUR (chitty-bcv-api)';
   } else if (isPositiveNumber(eurFromLocal)) {
-    eurBcv = Number(eurFromLocal.toFixed(4));
+    eurBcv = Number(eurFromLocal.toFixed(2));
     eurSource = localJson?.eurSource || 'BCV EUR (respaldo local)';
   }
 
@@ -103,13 +103,13 @@ async function fetchPublicRatesFallback(): Promise<ApiRatesResponse | null> {
   let usdtSource: string | null = null;
   if (isPositiveNumber(usdtFromLocal) && localJson?.usdtSource?.toLowerCase().includes('binance')) {
     // Prefer fresh Binance P2P median snapshot from GitHub Actions when available
-    usdtVes = Number(usdtFromLocal.toFixed(4));
+    usdtVes = Number(usdtFromLocal.toFixed(2));
     usdtSource = localJson.usdtSource;
   } else if (isPositiveNumber(parFromDolarApi)) {
-    usdtVes = Number(parFromDolarApi.toFixed(4));
+    usdtVes = Number(parFromDolarApi.toFixed(2));
     usdtSource = 'Paralelo ref. (DolarApi)';
   } else if (isPositiveNumber(usdtFromLocal)) {
-    usdtVes = Number(usdtFromLocal.toFixed(4));
+    usdtVes = Number(usdtFromLocal.toFixed(2));
     usdtSource = localJson?.usdtSource || 'USDT ref. (respaldo local)';
   }
 
@@ -250,7 +250,7 @@ export function useRates(): UseRatesResult {
         key === 'usdBcv' ? 'usdSource' : key === 'eurBcv' ? 'eurSource' : 'usdtSource';
       const next: ExchangeRates = {
         ...rates,
-        [key]: Number(value.toFixed(4)),
+        [key]: Number(value.toFixed(2)),
         [sourceField]: 'Ajuste manual',
         updatedAt: new Date().toISOString(),
         isManualOverride: {

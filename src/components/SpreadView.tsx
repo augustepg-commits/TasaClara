@@ -97,7 +97,7 @@ export function SpreadView({ rates, formatMode }: SpreadViewProps) {
         <div className="p-5">
           <div className="text-xs font-medium text-[#50605A]">Factor de reposición</div>
           <div className="mt-1.5 text-2xl font-mono font-semibold tabular-nums text-[#111B18]">
-            {formatNumber(metrics.replacementFactor, 4, formatMode)}x
+            {formatNumber(metrics.replacementFactor, 2, formatMode)}x
           </div>
           <div className="mt-1 text-xs text-[#6E7E78]">USD BCV necesarios por 1 USDT</div>
         </div>

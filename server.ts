@@ -150,7 +150,7 @@ async function fetchUsdtVes(): Promise<{ rate: number; source: string } | null> 
       const mid = Math.floor(prices.length / 2);
       const median =
         prices.length % 2 === 0 ? (prices[mid - 1] + prices[mid]) / 2 : prices[mid];
-      return { rate: Number(median.toFixed(4)), source: 'Binance P2P (mediana)' };
+      return { rate: Number(median.toFixed(2)), source: 'Binance P2P (mediana)' };
     }
   } catch {
     // Fallback below
@@ -181,9 +181,9 @@ async function getLatestRates(forceRefresh = false): Promise<RateResponsePayload
 
   const hasAny = Boolean(usd || eur || usdt);
   const payload: RateResponsePayload = {
-    usdBcv: usd ? Number(usd.rate.toFixed(4)) : null,
-    eurBcv: eur ? Number(eur.rate.toFixed(4)) : null,
-    usdtVes: usdt ? Number(usdt.rate.toFixed(4)) : null,
+    usdBcv: usd ? Number(usd.rate.toFixed(2)) : null,
+    eurBcv: eur ? Number(eur.rate.toFixed(2)) : null,
+    usdtVes: usdt ? Number(usdt.rate.toFixed(2)) : null,
     usdSource: usd?.source ?? null,
     eurSource: eur?.source ?? null,
     usdtSource: usdt?.source ?? null,

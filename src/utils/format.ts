@@ -73,9 +73,7 @@ export function formatCurrency(
 }
 
 export function formatRate(value: number, mode: NumberFormatMode = 'es-VE'): string {
-  // Show up to 4 decimals if the 3rd/4th decimal is non-zero, otherwise 2
-  const hasExtraDecimals = Math.abs(Math.round(value * 100) - value * 100) > 0.001;
-  return formatNumber(value, hasExtraDecimals ? 4 : 2, mode);
+  return formatNumber(value, 2, mode);
 }
 
 export function formatPercent(value: number, mode: NumberFormatMode = 'es-VE'): string {

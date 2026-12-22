@@ -15,8 +15,8 @@ const STORAGE_KEYS = {
 };
 
 export const DEFAULT_RATES: ExchangeRates = {
-  usdBcv: 947.4028,
-  eurBcv: 1011.4472,
+  usdBcv: 947.4,
+  eurBcv: 1011.45,
   usdtVes: 1080,
   usdSource: 'BCV (referencia)',
   eurSource: 'BCV EUR (referencia)',

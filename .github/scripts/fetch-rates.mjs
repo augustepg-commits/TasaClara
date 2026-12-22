@@ -36,12 +36,12 @@ async function getUsdAndEur() {
     const uv = Number(u?.promedio);
     const ev = Number(e?.promedio);
     if (isValidRate(uv)) {
-      usdBcv = Number(uv.toFixed(4));
+      usdBcv = Number(uv.toFixed(2));
       usdSource = 'BCV (DolarApi)';
       updatedAt = u?.fechaActualizacion || updatedAt;
     }
     if (isValidRate(ev)) {
-      eurBcv = Number(ev.toFixed(4));
+      eurBcv = Number(ev.toFixed(2));
       eurSource = 'BCV EUR (DolarApi)';
       updatedAt = updatedAt || e?.fechaActualizacion;
     }
@@ -55,12 +55,12 @@ async function getUsdAndEur() {
       const uv = Number(ch?.tasas?.usd ?? ch?.tasa_bcv);
       const ev = Number(ch?.tasas?.eur);
       if (!usdBcv && isValidRate(uv)) {
-        usdBcv = Number(uv.toFixed(4));
+        usdBcv = Number(uv.toFixed(2));
         usdSource = 'BCV (chitty-bcv-api)';
         updatedAt = updatedAt || ch?.updated_at;
       }
       if (!eurBcv && isValidRate(ev)) {
-        eurBcv = Number(ev.toFixed(4));
+        eurBcv = Number(ev.toFixed(2));
         eurSource = 'BCV EUR (chitty-bcv-api)';
       }
     } catch (err) {
@@ -96,7 +96,7 @@ async function getUsdt() {
     if (prices.length >= 3) {
       const mid = Math.floor(prices.length / 2);
       const median = prices.length % 2 === 0 ? (prices[mid - 1] + prices[mid]) / 2 : prices[mid];
-      return { usdtVes: Number(median.toFixed(4)), usdtSource: 'Binance P2P (mediana)' };
+      return { usdtVes: Number(median.toFixed(2)), usdtSource: 'Binance P2P (mediana)' };
     }
   } catch (err) {
     console.warn('Binance P2P fallback:', err.message);
@@ -106,7 +106,7 @@ async function getUsdt() {
     const p = await fetchJson('https://ve.dolarapi.com/v1/dolares/paralelo');
     const pv = Number(p?.promedio);
     if (isValidRate(pv)) {
-      return { usdtVes: Number(pv.toFixed(4)), usdtSource: 'Paralelo ref. (DolarApi)' };
+      return { usdtVes: Number(pv.toFixed(2)), usdtSource: 'Paralelo ref. (DolarApi)' };
     }
   } catch (err) {
     console.warn('DolarApi paralelo fallback:', err.message);

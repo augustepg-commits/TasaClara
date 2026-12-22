@@ -105,7 +105,7 @@ export function HistoryView({
       r.inputAmount.toFixed(2),
       r.inputCurrency,
       getRateLabel(r.rateKey),
-      r.rateUsed.toFixed(4),
+      r.rateUsed.toFixed(2),
       r.totalVes.toFixed(2),
       r.totalUsdBcv.toFixed(2),
       r.totalEurBcv.toFixed(2),

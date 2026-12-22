@@ -87,7 +87,7 @@ export function RatesBar({
 
   const startEdit = (key: RateKey) => {
     setEditingKey(key);
-    setDraftValue(String(rates[key]).replace('.', formatMode === 'es-VE' ? ',' : '.'));
+    setDraftValue(rates[key].toFixed(2).replace('.', formatMode === 'es-VE' ? ',' : '.'));
   };
 
   const commitEdit = (key: RateKey) => {
