@@ -12,6 +12,63 @@ interface UseRatesResult {
   clearOverrideAndRefresh: () => Promise<{ ok: boolean; message: string }>;
 }
 
+async function fetchPublicJson(url: string, timeoutMs = 5000): Promise<Record<string, unknown> | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      method: 'GET',
+      signal: controller.signal,
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data && typeof data === 'object' ? (data as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function isPositiveNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0 && value < 1_000_000;
+}
+
+async function fetchPublicRatesFallback(): Promise<ApiRatesResponse | null> {
+  const [usdJson, eurJson, parJson] = await Promise.all([
+    fetchPublicJson('https://ve.dolarapi.com/v1/dolares/oficial'),
+    fetchPublicJson('https://ve.dolarapi.com/v1/euros/oficial'),
+    fetchPublicJson('https://ve.dolarapi.com/v1/dolares/paralelo'),
+  ]);
+
+  const usdVal = Number(usdJson?.promedio);
+  const eurVal = Number(eurJson?.promedio);
+  const parVal = Number(parJson?.promedio);
+
+  const usdBcv = isPositiveNumber(usdVal) ? Number(usdVal.toFixed(4)) : null;
+  const eurBcv = isPositiveNumber(eurVal) ? Number(eurVal.toFixed(4)) : null;
+  const usdtVes = isPositiveNumber(parVal) ? Number(parVal.toFixed(4)) : null;
+
+  if (!usdBcv && !eurBcv && !usdtVes) {
+    return null;
+  }
+
+  return {
+    usdBcv,
+    eurBcv,
+    usdtVes,
+    usdSource: usdBcv ? 'BCV (DolarApi)' : null,
+    eurSource: eurBcv ? 'BCV EUR (DolarApi)' : null,
+    usdtSource: usdtVes ? 'Paralelo ref. (DolarApi)' : null,
+    updatedAt:
+      (typeof usdJson?.fechaActualizacion === 'string' && usdJson.fechaActualizacion) ||
+      (typeof eurJson?.fechaActualizacion === 'string' && eurJson.fechaActualizacion) ||
+      new Date().toISOString(),
+    live: true,
+  };
+}
+
 export function useRates(): UseRatesResult {
   const [rates, setRates] = useState<ExchangeRates>(() => loadRates());
   const [isLoading, setIsLoading] = useState(false);
@@ -28,19 +85,34 @@ export function useRates(): UseRatesResult {
       setIsLoading(true);
       setLastError(null);
       try {
-        const res = await fetch(`/api/rates${force ? '?refresh=1' : ''}`, {
-          method: 'GET',
-          headers: { Accept: 'application/json' },
-        });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        const data = (await res.json()) as ApiRatesResponse;
+        let data: ApiRatesResponse | null = null;
 
-        if (!data.live) {
+        try {
+          const res = await fetch(`./api/rates${force ? '?refresh=1' : ''}`, {
+            method: 'GET',
+            headers: { Accept: 'application/json' },
+          });
+          const contentType = res.headers.get('content-type') || '';
+          if (res.ok && contentType.includes('application/json')) {
+            data = (await res.json()) as ApiRatesResponse;
+          }
+        } catch {
+          data = null;
+        }
+
+        // Static hosts like GitHub Pages have no Express /api/rates backend — fallback directly
+        if (!data || !data.live) {
+          const fallback = await fetchPublicRatesFallback();
+          if (fallback) {
+            data = fallback;
+          }
+        }
+
+        if (!data || !data.live) {
           setLiveAvailable(false);
           const msg =
-            data.message || 'Fuentes en línea no disponibles. Puedes ajustar las tasas manualmente.';
+            data?.message ||
+            'Fuentes en línea no disponibles. Puedes ajustar las tasas manualmente.';
           setLastError(msg);
           return { ok: false, message: msg };
         }
