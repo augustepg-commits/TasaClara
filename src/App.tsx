@@ -209,7 +209,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 bg-[#111B18] text-white text-sm font-medium rounded-lg shadow-lg pointer-events-none max-w-[90vw] text-center"
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-[#111B18] text-white text-xs sm:text-sm font-medium rounded-lg shadow-lg pointer-events-none max-w-[92vw] text-center"
         >
           {toast}
         </div>

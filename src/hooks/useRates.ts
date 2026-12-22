@@ -12,7 +12,7 @@ interface UseRatesResult {
   clearOverrideAndRefresh: () => Promise<{ ok: boolean; message: string }>;
 }
 
-async function fetchPublicJson(url: string, timeoutMs = 5000): Promise<Record<string, unknown> | null> {
+async function fetchPublicJson(url: string, timeoutMs = 8500): Promise<unknown> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -20,10 +20,12 @@ async function fetchPublicJson(url: string, timeoutMs = 5000): Promise<Record<st
       method: 'GET',
       signal: controller.signal,
       headers: { Accept: 'application/json' },
+      cache: 'no-store',
     });
     if (!res.ok) return null;
-    const data = await res.json();
-    return data && typeof data === 'object' ? (data as Record<string, unknown>) : null;
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('json')) return null;
+    return await res.json();
   } catch {
     return null;
   } finally {
@@ -35,20 +37,81 @@ function isPositiveNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value > 0 && value < 1_000_000;
 }
 
+function isStaticGitHubHost(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.location.hostname.endsWith('github.io');
+}
+
 async function fetchPublicRatesFallback(): Promise<ApiRatesResponse | null> {
-  const [usdJson, eurJson, parJson] = await Promise.all([
+  // Query DolarApi, GitHub-hosted BCV JSON, and our own deployed ./rates.json snapshot in parallel
+  const [usdRaw, eurRaw, parRaw, chittyRaw, localRaw] = await Promise.all([
     fetchPublicJson('https://ve.dolarapi.com/v1/dolares/oficial'),
     fetchPublicJson('https://ve.dolarapi.com/v1/euros/oficial'),
     fetchPublicJson('https://ve.dolarapi.com/v1/dolares/paralelo'),
+    fetchPublicJson('https://chitty400.github.io/chitty-bcv-api/latest.json'),
+    fetchPublicJson('./rates.json'),
   ]);
 
-  const usdVal = Number(usdJson?.promedio);
-  const eurVal = Number(eurJson?.promedio);
-  const parVal = Number(parJson?.promedio);
+  const usdJson = usdRaw as Record<string, unknown> | null;
+  const eurJson = eurRaw as Record<string, unknown> | null;
+  const parJson = parRaw as Record<string, unknown> | null;
+  const chittyJson = chittyRaw as {
+    tasa_bcv?: number;
+    tasas?: { usd?: number; eur?: number };
+    updated_at?: string;
+  } | null;
+  const localJson = localRaw as Partial<ApiRatesResponse> | null;
 
-  const usdBcv = isPositiveNumber(usdVal) ? Number(usdVal.toFixed(4)) : null;
-  const eurBcv = isPositiveNumber(eurVal) ? Number(eurVal.toFixed(4)) : null;
-  const usdtVes = isPositiveNumber(parVal) ? Number(parVal.toFixed(4)) : null;
+  const usdFromDolarApi = Number(usdJson?.promedio);
+  const eurFromDolarApi = Number(eurJson?.promedio);
+  const parFromDolarApi = Number(parJson?.promedio);
+
+  const usdFromChitty = Number(chittyJson?.tasas?.usd ?? chittyJson?.tasa_bcv);
+  const eurFromChitty = Number(chittyJson?.tasas?.eur);
+
+  const usdFromLocal = Number(localJson?.usdBcv);
+  const eurFromLocal = Number(localJson?.eurBcv);
+  const usdtFromLocal = Number(localJson?.usdtVes);
+
+  let usdBcv: number | null = null;
+  let usdSource: string | null = null;
+  if (isPositiveNumber(usdFromDolarApi)) {
+    usdBcv = Number(usdFromDolarApi.toFixed(4));
+    usdSource = 'BCV (DolarApi)';
+  } else if (isPositiveNumber(usdFromChitty)) {
+    usdBcv = Number(usdFromChitty.toFixed(4));
+    usdSource = 'BCV (chitty-bcv-api)';
+  } else if (isPositiveNumber(usdFromLocal)) {
+    usdBcv = Number(usdFromLocal.toFixed(4));
+    usdSource = localJson?.usdSource || 'BCV (respaldo local)';
+  }
+
+  let eurBcv: number | null = null;
+  let eurSource: string | null = null;
+  if (isPositiveNumber(eurFromDolarApi)) {
+    eurBcv = Number(eurFromDolarApi.toFixed(4));
+    eurSource = 'BCV EUR (DolarApi)';
+  } else if (isPositiveNumber(eurFromChitty)) {
+    eurBcv = Number(eurFromChitty.toFixed(4));
+    eurSource = 'BCV EUR (chitty-bcv-api)';
+  } else if (isPositiveNumber(eurFromLocal)) {
+    eurBcv = Number(eurFromLocal.toFixed(4));
+    eurSource = localJson?.eurSource || 'BCV EUR (respaldo local)';
+  }
+
+  let usdtVes: number | null = null;
+  let usdtSource: string | null = null;
+  if (isPositiveNumber(usdtFromLocal) && localJson?.usdtSource?.toLowerCase().includes('binance')) {
+    // Prefer fresh Binance P2P median snapshot from GitHub Actions when available
+    usdtVes = Number(usdtFromLocal.toFixed(4));
+    usdtSource = localJson.usdtSource;
+  } else if (isPositiveNumber(parFromDolarApi)) {
+    usdtVes = Number(parFromDolarApi.toFixed(4));
+    usdtSource = 'Paralelo ref. (DolarApi)';
+  } else if (isPositiveNumber(usdtFromLocal)) {
+    usdtVes = Number(usdtFromLocal.toFixed(4));
+    usdtSource = localJson?.usdtSource || 'USDT ref. (respaldo local)';
+  }
 
   if (!usdBcv && !eurBcv && !usdtVes) {
     return null;
@@ -58,12 +121,14 @@ async function fetchPublicRatesFallback(): Promise<ApiRatesResponse | null> {
     usdBcv,
     eurBcv,
     usdtVes,
-    usdSource: usdBcv ? 'BCV (DolarApi)' : null,
-    eurSource: eurBcv ? 'BCV EUR (DolarApi)' : null,
-    usdtSource: usdtVes ? 'Paralelo ref. (DolarApi)' : null,
+    usdSource,
+    eurSource,
+    usdtSource,
     updatedAt:
       (typeof usdJson?.fechaActualizacion === 'string' && usdJson.fechaActualizacion) ||
+      (typeof chittyJson?.updated_at === 'string' && chittyJson.updated_at) ||
       (typeof eurJson?.fechaActualizacion === 'string' && eurJson.fechaActualizacion) ||
+      (typeof localJson?.updatedAt === 'string' && localJson.updatedAt) ||
       new Date().toISOString(),
     live: true,
   };
@@ -87,20 +152,22 @@ export function useRates(): UseRatesResult {
       try {
         let data: ApiRatesResponse | null = null;
 
-        try {
-          const res = await fetch(`./api/rates${force ? '?refresh=1' : ''}`, {
-            method: 'GET',
-            headers: { Accept: 'application/json' },
-          });
-          const contentType = res.headers.get('content-type') || '';
-          if (res.ok && contentType.includes('application/json')) {
-            data = (await res.json()) as ApiRatesResponse;
+        if (!isStaticGitHubHost()) {
+          try {
+            const res = await fetch(`./api/rates${force ? '?refresh=1' : ''}`, {
+              method: 'GET',
+              headers: { Accept: 'application/json' },
+            });
+            const contentType = res.headers.get('content-type') || '';
+            if (res.ok && contentType.includes('application/json')) {
+              data = (await res.json()) as ApiRatesResponse;
+            }
+          } catch {
+            data = null;
           }
-        } catch {
-          data = null;
         }
 
-        // Static hosts like GitHub Pages have no Express /api/rates backend — fallback directly
+        // Static hosts like GitHub Pages have no Express /api/rates backend — use multi-source CORS cascade
         if (!data || !data.live) {
           const fallback = await fetchPublicRatesFallback();
           if (fallback) {

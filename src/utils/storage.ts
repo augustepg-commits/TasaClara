@@ -15,12 +15,12 @@ const STORAGE_KEYS = {
 };
 
 export const DEFAULT_RATES: ExchangeRates = {
-  usdBcv: 51.84,
-  eurBcv: 54.42,
-  usdtVes: 58.6,
-  usdSource: 'Referencia editable',
-  eurSource: 'Referencia editable',
-  usdtSource: 'Referencia editable',
+  usdBcv: 947.4028,
+  eurBcv: 1011.4472,
+  usdtVes: 1080,
+  usdSource: 'BCV (referencia)',
+  eurSource: 'BCV EUR (referencia)',
+  usdtSource: 'Binance P2P (referencia)',
   updatedAt: new Date().toISOString(),
   isManualOverride: {
     usdBcv: false,
@@ -34,18 +34,38 @@ export function loadRates(): ExchangeRates {
     const raw = localStorage.getItem(STORAGE_KEYS.rates);
     if (!raw) return DEFAULT_RATES;
     const parsed = JSON.parse(raw) as Partial<ExchangeRates>;
+    const manualUsd = Boolean(parsed.isManualOverride?.usdBcv);
+    const manualEur = Boolean(parsed.isManualOverride?.eurBcv);
+    const manualUsdt = Boolean(parsed.isManualOverride?.usdtVes);
+
+    // Replace old unedited initial placeholder values (51.84 / 54.42 / 58.6)
+    const isOldPlaceholderUsd = !manualUsd && parsed.usdBcv === 51.84;
+    const isOldPlaceholderEur = !manualEur && parsed.eurBcv === 54.42;
+    const isOldPlaceholderUsdt = !manualUsdt && parsed.usdtVes === 58.6;
+
     return {
-      usdBcv: typeof parsed.usdBcv === 'number' && parsed.usdBcv > 0 ? parsed.usdBcv : DEFAULT_RATES.usdBcv,
-      eurBcv: typeof parsed.eurBcv === 'number' && parsed.eurBcv > 0 ? parsed.eurBcv : DEFAULT_RATES.eurBcv,
-      usdtVes: typeof parsed.usdtVes === 'number' && parsed.usdtVes > 0 ? parsed.usdtVes : DEFAULT_RATES.usdtVes,
-      usdSource: parsed.usdSource || DEFAULT_RATES.usdSource,
-      eurSource: parsed.eurSource || DEFAULT_RATES.eurSource,
-      usdtSource: parsed.usdtSource || DEFAULT_RATES.usdtSource,
-      updatedAt: parsed.updatedAt || DEFAULT_RATES.updatedAt,
+      usdBcv:
+        !isOldPlaceholderUsd && typeof parsed.usdBcv === 'number' && parsed.usdBcv > 0
+          ? parsed.usdBcv
+          : DEFAULT_RATES.usdBcv,
+      eurBcv:
+        !isOldPlaceholderEur && typeof parsed.eurBcv === 'number' && parsed.eurBcv > 0
+          ? parsed.eurBcv
+          : DEFAULT_RATES.eurBcv,
+      usdtVes:
+        !isOldPlaceholderUsdt && typeof parsed.usdtVes === 'number' && parsed.usdtVes > 0
+          ? parsed.usdtVes
+          : DEFAULT_RATES.usdtVes,
+      usdSource: !isOldPlaceholderUsd && parsed.usdSource ? parsed.usdSource : DEFAULT_RATES.usdSource,
+      eurSource: !isOldPlaceholderEur && parsed.eurSource ? parsed.eurSource : DEFAULT_RATES.eurSource,
+      usdtSource:
+        !isOldPlaceholderUsdt && parsed.usdtSource ? parsed.usdtSource : DEFAULT_RATES.usdtSource,
+      updatedAt:
+        !isOldPlaceholderUsd && parsed.updatedAt ? parsed.updatedAt : DEFAULT_RATES.updatedAt,
       isManualOverride: {
-        usdBcv: Boolean(parsed.isManualOverride?.usdBcv),
-        eurBcv: Boolean(parsed.isManualOverride?.eurBcv),
-        usdtVes: Boolean(parsed.isManualOverride?.usdtVes),
+        usdBcv: manualUsd,
+        eurBcv: manualEur,
+        usdtVes: manualUsdt,
       },
     };
   } catch {

@@ -287,7 +287,7 @@ export function RatesBar({
                     className="w-3.5 h-3.5 text-[#9BA6A1] shrink-0"
                   />
 
-                  <div className="relative flex-[1.2] min-w-0">
+                  <div className="relative flex-[1.4] min-w-0">
                     <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-mono font-medium text-[#6E7E78] pointer-events-none">
                       Bs.
                     </span>
